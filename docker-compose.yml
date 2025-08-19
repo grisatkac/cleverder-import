@@ -1,0 +1,29 @@
+version: '3.8'
+
+services:
+  cleverdev-import:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      - SPRING_PROFILES_ACTIVE=docker
+      - OLD_SYSTEM_API_BASE_URL=http://mock-old-system:1080
+      - SPRING_DATASOURCE_URL=jdbc:h2:file:/app/data/cleverdev
+      - SPRING_H2_CONSOLE_ENABLED=true
+    volumes:
+      - cleverdev-data:/app/data
+      - cleverdev-logs:/app/logs
+    depends_on:
+      - mock-old-system
+    networks:
+      - cleverdev-network
+    restart: unless-stopped
+
+volumes:
+  cleverdev-data:
+  cleverdev-logs:
+
+networks:
+  cleverdev-network:
+    driver: bridge
+
